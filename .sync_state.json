@@ -10,32 +10,32 @@
     "决策模型（一）给语言模型装一个动态分类头.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/决策模型（一）给语言模型装一个动态分类头.md",
       "target_file": "决策模型（一）给语言模型装一个动态分类头.md",
-      "source_sha256": "03b2ee5446f8d579ce383177706e427deff748f0d55b26e08e13b4037c3b9ce9",
-      "last_synced_at": "2026-11-24T17:53:55.830955"
+      "source_sha256": "2c947b9fe210b8edb51136558bd71c425841d455487453bc1dcd64a212385503",
+      "last_synced_at": "2026-12-01T17:47:12.531946"
     },
     "决策模型（二）概率校准、置信度级联与端侧平替账单.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/决策模型（二）概率校准、置信度级联与端侧平替账单.md",
       "target_file": "决策模型（二）概率校准、置信度级联与端侧平替账单.md",
-      "source_sha256": "8c3534877085e79cd350ae1f2fbe248fe2c236b4a7f0d05af871e07b742fa540",
-      "last_synced_at": "2026-11-24T17:53:55.834158"
+      "source_sha256": "aeeb3d448318927f3834d61728503bfcc157303d01ccbb7c5ea7de1f3d82a2fa",
+      "last_synced_at": "2026-12-01T17:47:12.533859"
     },
     "知识库治理（一）Vault 死链治理与单向推导防线.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/知识库治理（一）Vault 死链治理与单向推导防线.md",
       "target_file": "知识库治理（一）Vault 死链治理与单向推导防线.md",
-      "source_sha256": "dfffc0d7bd33e86cd8271c7aa188487e0ba4ad4abba8b0388fb9100c303a6076",
-      "last_synced_at": "2026-11-24T17:53:55.839312"
+      "source_sha256": "bd494d91d598f1c45d7567d6361a1f0f773af37c0126bbed1dab2bf70e9b2bb9",
+      "last_synced_at": "2026-12-01T17:47:12.535484"
     },
     "知识库治理（二）知识图谱降噪与实体收敛指南.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/知识库治理（二）知识图谱降噪与实体收敛指南.md",
       "target_file": "知识库治理（二）知识图谱降噪与实体收敛指南.md",
-      "source_sha256": "3b01ae5e2b7bac22772a4d793a17e9b070ddb5ac415b8e2aca925b823ddf94dc",
-      "last_synced_at": "2026-11-24T17:53:55.842675"
+      "source_sha256": "f153692878253c9977bbf3727e8b299c57b50dc5ee9f68b8b7164744166ee880",
+      "last_synced_at": "2026-12-01T17:47:12.536762"
     },
     "hello-world.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/hello-world.md",
       "target_file": "hello-world.md",
-      "source_sha256": "f47e15214e7bd4a79873578091f038b7ec9b4280912e236f6c04272837005181",
-      "last_synced_at": "2026-11-24T17:53:55.826161"
+      "source_sha256": "64e87bb2354381eec99765cb52742ff1bb3db4405e1fdc50d62b0cdf6d248e20",
+      "last_synced_at": "2026-12-01T17:47:12.529205"
     },
     "既然 Logits 排序与 Softmax 完全一致，为什么还需要算 Softmax.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/既然 Logits 排序与 Softmax 完全一致，为什么还需要算 Softmax.md",

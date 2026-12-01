@@ -35,3 +35,7 @@ yarn.lock
 .claude/settings.local.json
 __pycache__/
 *.py[cod]
+
+# archify intermediate artifacts (deployed files live in public/explainers/)
+.archify/
+
