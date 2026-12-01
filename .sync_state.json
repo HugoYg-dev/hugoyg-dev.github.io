@@ -5,49 +5,63 @@
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/《未来世界的幸存者》摘录.md",
       "target_file": "《未来世界的幸存者》摘录.md",
       "source_sha256": "dc8be9b3abf7fb1c16242ea67798aa80591a479996628c3ecacd5b74bc5f5809",
-      "last_synced_at": "2026-11-24T17:53:55.827054"
+      "last_synced_at": "2026-12-01T18:27:32.173177"
     },
     "决策模型（一）给语言模型装一个动态分类头.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/决策模型（一）给语言模型装一个动态分类头.md",
       "target_file": "决策模型（一）给语言模型装一个动态分类头.md",
       "source_sha256": "2c947b9fe210b8edb51136558bd71c425841d455487453bc1dcd64a212385503",
-      "last_synced_at": "2026-12-01T17:47:12.531946"
+      "last_synced_at": "2026-12-01T18:27:32.176321"
     },
     "决策模型（二）概率校准、置信度级联与端侧平替账单.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/决策模型（二）概率校准、置信度级联与端侧平替账单.md",
       "target_file": "决策模型（二）概率校准、置信度级联与端侧平替账单.md",
       "source_sha256": "aeeb3d448318927f3834d61728503bfcc157303d01ccbb7c5ea7de1f3d82a2fa",
-      "last_synced_at": "2026-12-01T17:47:12.533859"
+      "last_synced_at": "2026-12-01T18:27:32.178629"
     },
     "知识库治理（一）Vault 死链治理与单向推导防线.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/知识库治理（一）Vault 死链治理与单向推导防线.md",
       "target_file": "知识库治理（一）Vault 死链治理与单向推导防线.md",
       "source_sha256": "bd494d91d598f1c45d7567d6361a1f0f773af37c0126bbed1dab2bf70e9b2bb9",
-      "last_synced_at": "2026-12-01T17:47:12.535484"
+      "last_synced_at": "2026-12-01T18:27:32.182293"
     },
     "知识库治理（二）知识图谱降噪与实体收敛指南.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/知识库治理（二）知识图谱降噪与实体收敛指南.md",
       "target_file": "知识库治理（二）知识图谱降噪与实体收敛指南.md",
       "source_sha256": "f153692878253c9977bbf3727e8b299c57b50dc5ee9f68b8b7164744166ee880",
-      "last_synced_at": "2026-12-01T17:47:12.536762"
+      "last_synced_at": "2026-12-01T18:27:32.183739"
     },
     "hello-world.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/hello-world.md",
       "target_file": "hello-world.md",
       "source_sha256": "64e87bb2354381eec99765cb52742ff1bb3db4405e1fdc50d62b0cdf6d248e20",
-      "last_synced_at": "2026-12-01T17:47:12.529205"
+      "last_synced_at": "2026-12-01T18:27:32.172085"
     },
     "既然 Logits 排序与 Softmax 完全一致，为什么还需要算 Softmax.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/既然 Logits 排序与 Softmax 完全一致，为什么还需要算 Softmax.md",
       "target_file": "既然 Logits 排序与 Softmax 完全一致，为什么还需要算 Softmax.md",
       "source_sha256": "aa21019680305e0543c2d96a5644e08287648cbf15723b6763c1b655201ed3d9",
-      "last_synced_at": "2026-11-24T17:53:55.835792"
+      "last_synced_at": "2026-12-01T18:27:32.180718"
     },
     "读论文 - JitRL 免梯度更新的测试时强化学习.md": {
       "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/raw/out-blogs/读论文 - JitRL 免梯度更新的测试时强化学习.md",
       "target_file": "读论文 - JitRL 免梯度更新的测试时强化学习.md",
       "source_sha256": "1e3808429eb2ad7696674a5adf83d5a01a1146520610310c98d1664eb0f5bbb0",
-      "last_synced_at": "2026-11-24T17:53:55.844899"
+      "last_synced_at": "2026-12-01T18:27:32.185008"
+    }
+  },
+  "explainers": {
+    "decision-models-part1": {
+      "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/assets/explainers/decision-models-part1.html",
+      "target_file": "decision-models-part1/index.html",
+      "source_sha256": "ecd4336e048fbcc8d6fa7812b78641a645a1d2317af995b3730cf96b7478e270",
+      "last_synced_at": "2026-12-01T18:27:32.188721"
+    },
+    "decision-models-part2": {
+      "source_path": "/Users/ZHao/WorkSpace/knowledge-bank/assets/explainers/decision-models-part2.html",
+      "target_file": "decision-models-part2/index.html",
+      "source_sha256": "c80e056868c60b126b1102e423bc9f3df35b52d0df19c2d095fe65eed2568e74",
+      "last_synced_at": "2026-12-01T18:27:32.195575"
     }
   }
 }

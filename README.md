@@ -106,7 +106,7 @@ draft: false
 
 ## 🔄 内容自动化工作流
 
-> 📘 完整文章编写规范、标签约束、可视化页面（`/explainers/`）挂载与发布 Checklist 请参阅：[`docs/blog-authoring-guide.md`](docs/blog-authoring-guide.md)
+> 📘 **职责划分**：文章撰稿、配图与 Archify 可视化 HTML 生成在上游知识库完成（见 `knowledge-bank/docs/blog-authoring-guide.md`）；本仓库的同步、构建、博客园分发与 GitHub Pages 部署运维说明请参阅 [`docs/sync-and-deploy.md`](docs/sync-and-deploy.md)。
 
 ### 1. 知识库 (Obsidian Vault) 自动同步
 
@@ -130,6 +130,7 @@ pnpm sync:kb --force
 - **Frontmatter 校验与清洗**：自动补齐并规范化 `title`、`published`、`tags` 等符合 Astro Fuwari Schema 的字段。
 - **WikiLinks 解链**：自动将 `[[概念\|别名]]` 或 `[[概念]]` 解构为标准文本，保障独立站点渲染。
 - **图片与附件自动化**：自动定位 Obsidian `assets/` 附件库中的配图，安全复制至博客 `public/posts/assets/` 并重写路径。
+- **可视化页面自动化**：自动扫描知识库 `assets/explainers/*.html`，增量发布至博客 `public/explainers/<slug>/index.html`。
 
 ### 2. 博客园 (Cnblogs) 自动分发
 

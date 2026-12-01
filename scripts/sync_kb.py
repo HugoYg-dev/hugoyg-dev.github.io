@@ -35,6 +35,7 @@ DEFAULT_ASSETS_DIR = Path("/Users/ZHao/WorkSpace/knowledge-bank/assets")
 DEFAULT_KB_TAGS_FILE = Path("/Users/ZHao/WorkSpace/knowledge-bank/tags.json")
 DEFAULT_TARGET_POSTS_DIR = Path(__file__).resolve().parent.parent / "src" / "content" / "posts"
 DEFAULT_TARGET_ASSETS_DIR = Path(__file__).resolve().parent.parent / "public" / "posts" / "assets"
+DEFAULT_TARGET_EXPLAINERS_DIR = Path(__file__).resolve().parent.parent / "public" / "explainers"
 DEFAULT_STATE_FILE = Path(__file__).resolve().parent.parent / ".sync_state.json"
 
 # 预编译正则表达式常量
@@ -44,10 +45,19 @@ RE_H1_FIRST = re.compile(r"^#\s+(.+)$", re.MULTILINE)
 RE_H1_LINE = re.compile(r"^#\s+(.+)$")
 RE_WIKI_IMAGE = re.compile(r"!\[\[([^|\]]+)(?:\|([^\]]+))?\]\]")
 RE_WIKILINK = re.compile(r"\[\[([^|\]]+)(?:\|([^\]]+))?\]\]")
+RE_SAFE_SLUG = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
 def compute_sha256(content: str) -> str:
     return hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def compute_file_sha256(file_path: Path) -> str:
+    h = hashlib.sha256()
+    with open(file_path, "rb") as f:
+        while chunk := f.read(8192):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def load_state(state_file: Path) -> Dict[str, Any]:
@@ -449,6 +459,77 @@ def sync_single_file(
     return True
 
 
+def sync_explainers(
+    explainers_src_dir: Path,
+    target_explainers_dir: Path,
+    state: Dict[str, Any],
+    force: bool = False,
+    dry_run: bool = False,
+) -> int:
+    """将知识库 assets/explainers/ 下的独立可视化 HTML 增量同步至博客 public/explainers/<slug>/index.html。"""
+    if not explainers_src_dir.exists() or not explainers_src_dir.is_dir():
+        return 0
+
+    allowed_src_root = explainers_src_dir.resolve()
+    allowed_dst_root = target_explainers_dir.resolve()
+
+    candidates: List[Tuple[str, Path]] = []
+    for entry in sorted(explainers_src_dir.iterdir()):
+        if entry.is_file() and entry.suffix.lower() == ".html":
+            candidates.append((entry.stem, entry))
+        elif entry.is_dir():
+            index_file = entry / "index.html"
+            if index_file.is_file():
+                candidates.append((entry.name, index_file))
+
+    if not candidates:
+        return 0
+
+    updated_count = 0
+    explainer_state = state.setdefault("explainers", {})
+
+    for slug, src_html in candidates:
+        if not RE_SAFE_SLUG.match(slug) or slug in {".", ".."}:
+            print(f"  [WARN] 跳过不安全的可视化页面名称: {slug}")
+            continue
+
+        try:
+            resolved_src = src_html.resolve()
+        except Exception:
+            continue
+        if not resolved_src.is_relative_to(allowed_src_root):
+            continue
+
+        dest_path = target_explainers_dir / slug / "index.html"
+        try:
+            resolved_dst = dest_path.resolve()
+        except Exception:
+            continue
+        if not resolved_dst.is_relative_to(allowed_dst_root):
+            continue
+
+        src_hash = compute_file_sha256(resolved_src)
+        prev_record = explainer_state.get(slug, {})
+        if not force and dest_path.exists() and prev_record.get("source_sha256") == src_hash:
+            continue
+
+        if dry_run:
+            print(f"  [DRY-RUN EXPLAINER] 将同步可视化页面: {resolved_src.name} -> {dest_path}")
+        else:
+            dest_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(resolved_src, dest_path)
+            print(f"  [EXPLAINER] 已同步可视化页面: {resolved_src.name} -> {dest_path}")
+            explainer_state[slug] = {
+                "source_path": str(src_html),
+                "target_file": f"{slug}/index.html",
+                "source_sha256": src_hash,
+                "last_synced_at": datetime.now().isoformat(),
+            }
+        updated_count += 1
+
+    return updated_count
+
+
 def run_sync(
     source_dir: Path,
     assets_dir: Path,
@@ -458,6 +539,7 @@ def run_sync(
     force: bool = False,
     dry_run: bool = False,
     kb_tags_file: Optional[Path] = DEFAULT_KB_TAGS_FILE,
+    target_explainers_dir: Path = DEFAULT_TARGET_EXPLAINERS_DIR,
 ) -> int:
     """执行同步流程，返回同步更新的文件数。"""
     if not source_dir.exists():
@@ -489,11 +571,22 @@ def run_sync(
         if updated:
             updated_count += 1
 
-    if not dry_run and updated_count > 0:
+    explainers_updated = sync_explainers(
+        explainers_src_dir=assets_dir / "explainers",
+        target_explainers_dir=target_explainers_dir,
+        state=state,
+        force=force,
+        dry_run=dry_run,
+    )
+
+    if not dry_run and (updated_count > 0 or explainers_updated > 0):
         save_state(state_file, state)
 
-    print(f"[DONE] 同步完成。共更新 {updated_count} / {len(md_files)} 篇文章。")
-    return updated_count
+    print(
+        f"[DONE] 同步完成。共更新 {updated_count} / {len(md_files)} 篇文章，"
+        f"{explainers_updated} 个可视化页面。"
+    )
+    return updated_count + explainers_updated
 
 
 def watch_and_sync(
@@ -504,18 +597,35 @@ def watch_and_sync(
     state_file: Path,
     interval_seconds: float = 2.0,
     kb_tags_file: Optional[Path] = DEFAULT_KB_TAGS_FILE,
+    target_explainers_dir: Path = DEFAULT_TARGET_EXPLAINERS_DIR,
 ) -> None:
     """轮询监听模式：实时监听源目录变动并自动触发增量同步。"""
     print(f"[WATCH] 已启动监听模式，正在监控: {source_dir} (轮询间隔: {interval_seconds}s)")
     print("[WATCH] 按 Ctrl+C 退出监听。")
 
     # 首次执行一次全量增量检查
-    run_sync(source_dir, assets_dir, target_posts_dir, target_assets_dir, state_file, kb_tags_file=kb_tags_file)
+    run_sync(
+        source_dir,
+        assets_dir,
+        target_posts_dir,
+        target_assets_dir,
+        state_file,
+        kb_tags_file=kb_tags_file,
+        target_explainers_dir=target_explainers_dir,
+    )
 
     try:
         while True:
             time.sleep(interval_seconds)
-            run_sync(source_dir, assets_dir, target_posts_dir, target_assets_dir, state_file, kb_tags_file=kb_tags_file)
+            run_sync(
+                source_dir,
+                assets_dir,
+                target_posts_dir,
+                target_assets_dir,
+                state_file,
+                kb_tags_file=kb_tags_file,
+                target_explainers_dir=target_explainers_dir,
+            )
     except KeyboardInterrupt:
         print("\n[WATCH] 已停止监听。")
 
@@ -547,6 +657,12 @@ def main() -> None:
         help=f"博客附件目标目录 (默认: {DEFAULT_TARGET_ASSETS_DIR})"
     )
     parser.add_argument(
+        "--target-explainers",
+        type=Path,
+        default=DEFAULT_TARGET_EXPLAINERS_DIR,
+        help=f"博客可视化页面目标目录 (默认: {DEFAULT_TARGET_EXPLAINERS_DIR})"
+    )
+    parser.add_argument(
         "--kb-tags",
         type=Path,
         default=Path(os.getenv("KB_TAGS_FILE", str(DEFAULT_KB_TAGS_FILE))),
@@ -561,7 +677,7 @@ def main() -> None:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="强制重新同步所有文章（忽略 Hash 校验）"
+        help="强制重新同步所有文章与可视化页面（忽略 Hash 校验）"
     )
     parser.add_argument(
         "--dry-run",
@@ -585,6 +701,7 @@ def main() -> None:
             target_assets_dir=args.target_assets,
             state_file=args.state_file,
             kb_tags_file=args.kb_tags,
+            target_explainers_dir=args.target_explainers,
         )
     else:
         run_sync(
@@ -596,6 +713,7 @@ def main() -> None:
             force=args.force,
             dry_run=args.dry_run,
             kb_tags_file=args.kb_tags,
+            target_explainers_dir=args.target_explainers,
         )
 
 
