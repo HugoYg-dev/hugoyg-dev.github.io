@@ -106,6 +106,8 @@ draft: false
 
 ## 🔄 内容自动化工作流
 
+> 📘 完整文章编写规范、标签约束、可视化页面（`/explainers/`）挂载与发布 Checklist 请参阅：[`docs/blog-authoring-guide.md`](docs/blog-authoring-guide.md)
+
 ### 1. 知识库 (Obsidian Vault) 自动同步
 
 文章优先在个人知识库（Obsidian Vault）的 `raw/out-blogs/` 中撰写，通过内置的 Python 转换管道自动同步至本站：
